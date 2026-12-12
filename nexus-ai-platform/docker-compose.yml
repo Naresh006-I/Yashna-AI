@@ -1,0 +1,12 @@
+services:
+  yashna-ai:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - CORS_ORIGINS=http://localhost:8000,http://127.0.0.1:8000
+    volumes:
+      - ./data/nexus.db:/app/data/nexus.db
+    restart: unless-stopped

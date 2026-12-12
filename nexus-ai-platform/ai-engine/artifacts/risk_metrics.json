@@ -1,0 +1,100 @@
+{
+  "feature_count": 15,
+  "samples_total": 4320,
+  "train_samples": 3456,
+  "test_samples": 864,
+  "data_sources": [
+    "GSI Landslide Inventory (10,408 NER records)",
+    "USGS Earthquake Catalog 2000-2026 (1,699 NER events)",
+    "Open-Meteo Elevation, Live Precipitation & GloFAS River Discharge",
+    "MoRTH Basic Road Statistics (2020-22)"
+  ],
+  "disruption_classifier": {
+    "model": "XGBoost Classifier (n=240, depth=5)",
+    "roc_auc": 0.8112,
+    "accuracy": 0.7512,
+    "f1_score": 0.8256
+  },
+  "delay_regressor": {
+    "model": "LightGBM Regressor (n=260, leaves=31)",
+    "mae_minutes": 41.53,
+    "r2_score": 0.8363
+  },
+  "feature_importance": [
+    {
+      "feature": "max_gradient_pct",
+      "label": "Terrain Slope Gradient (%)",
+      "importance": 0.1621
+    },
+    {
+      "feature": "landslide_susceptibility",
+      "label": "Terrain Landslide Susceptibility",
+      "importance": 0.1593
+    },
+    {
+      "feature": "rainfall_mm_24h",
+      "label": "24h Rainfall Intensity (mm)",
+      "importance": 0.1127
+    },
+    {
+      "feature": "gsi_highway_impacts",
+      "label": "GSI Historical Highway Landslides",
+      "importance": 0.0981
+    },
+    {
+      "feature": "soil_saturation",
+      "label": "Soil Moisture Saturation",
+      "importance": 0.0575
+    },
+    {
+      "feature": "monsoon_factor",
+      "label": "Seasonal Monsoon Index",
+      "importance": 0.0492
+    },
+    {
+      "feature": "elevation_diff_m",
+      "label": "Elevation Climb (m)",
+      "importance": 0.0445
+    },
+    {
+      "feature": "surface_quality",
+      "label": "MoRTH-Calibrated Surface Quality",
+      "importance": 0.0417
+    },
+    {
+      "feature": "lanes",
+      "label": "Road Lane Capacity",
+      "importance": 0.0416
+    },
+    {
+      "feature": "seismic_hazard_index",
+      "label": "USGS Seismic Hazard Index",
+      "importance": 0.0412
+    },
+    {
+      "feature": "distance_km",
+      "label": "Corridor Length (km)",
+      "importance": 0.0405
+    },
+    {
+      "feature": "flood_susceptibility",
+      "label": "Flood-Plain Exposure",
+      "importance": 0.0389
+    },
+    {
+      "feature": "bridge_count",
+      "label": "Bridge / Bottleneck Count",
+      "importance": 0.0385
+    },
+    {
+      "feature": "traffic_load_index",
+      "label": "Freight Traffic Load",
+      "importance": 0.0385
+    },
+    {
+      "feature": "river_discharge_log",
+      "label": "River Discharge Index (GloFAS)",
+      "importance": 0.0356
+    }
+  ]
+}

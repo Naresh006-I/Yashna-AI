@@ -1,0 +1,6 @@
+{
+  "model": "LightGBM Regressor + Gaussian Mixture Clustering (k=4)",
+  "training_scenarios": 960,
+  "mae_points": 0.65,
+  "r2_score": 0.9983
+}
